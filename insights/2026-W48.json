@@ -1,0 +1,196 @@
+{
+  "weekKey": "2026-W48",
+  "label": "11/23~11/29",
+  "rangeStartIso": "2026-11-22T15:00:00.000Z",
+  "rangeEndIso": "2026-11-29T15:00:00.000Z",
+  "collectedAtIso": "2026-11-30T06:11:55.305Z",
+  "instagram": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 238,
+    "posts": 3,
+    "reach": 29,
+    "views": 98,
+    "saved": 0,
+    "interactions": 6,
+    "truncated": false,
+    "media": [
+      {
+        "id": "17980693800154941",
+        "permalink": "https://www.instagram.com/p/DgPVJDnG8t8/",
+        "timestamp": "2026-11-27T09:12:42+0000",
+        "title": "월세 내고 계신 분들, 세액공제 챙기셨나요? 🏠",
+        "reach": 9,
+        "views": 33,
+        "saved": 0,
+        "totalInteractions": 2
+      },
+      {
+        "id": "17970071652215314",
+        "permalink": "https://www.instagram.com/p/DgKLhXbHFHt/",
+        "timestamp": "2026-11-25T09:12:30+0000",
+        "title": "전세·월세 계약 앞두고 계신가요? 🏠",
+        "reach": 10,
+        "views": 25,
+        "saved": 0,
+        "totalInteractions": 2
+      },
+      {
+        "id": "18101538695227370",
+        "permalink": "https://www.instagram.com/p/DgFCAuQG_Tg/",
+        "timestamp": "2026-11-23T09:13:09+0000",
+        "title": "연말정산 '미리보기 서비스', 이미 열린 거 알고 계셨나요? 🔍",
+        "reach": 10,
+        "views": 40,
+        "saved": 0,
+        "totalInteractions": 2
+      }
+    ]
+  },
+  "threads": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 45,
+    "posts": 12,
+    "views": 3254,
+    "likes": 10,
+    "replies": 18,
+    "reposts": 3,
+    "quotes": 0,
+    "truncated": false,
+    "media": [
+      {
+        "id": "18048734885828777",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgUzJVCFRNd",
+        "timestamp": "2026-11-29T12:11:09+0000",
+        "title": "첫 월급 탔을 때: 화장품이랑 옷에 한 달 15만원은 기본으로 썼음.",
+        "views": 172,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18088438658380834",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgT1GlmACEq",
+        "timestamp": "2026-11-29T03:09:01+0000",
+        "title": "가계부 켜고 충격받는 거, 매달 보는 사람 진짜 있음?",
+        "views": 164,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18121299601799464",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgSOESPkXkA",
+        "timestamp": "2026-11-28T12:08:41+0000",
+        "title": "저축통장에 매달 15만원씩 자동이체 걸어놓고 1년 넘게 한 번도 안 들어",
+        "views": 319,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "17894564568458186",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgPpYCHHOkE",
+        "timestamp": "2026-11-27T12:09:34+0000",
+        "title": "돈 좀 모은다는 사람들 공통점 3개 발견함",
+        "views": 15,
+        "likes": 1,
+        "replies": 1,
+        "reposts": 1,
+        "quotes": 0
+      },
+      {
+        "id": "18110920664308333",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgOra6uDs3W",
+        "timestamp": "2026-11-27T03:08:13+0000",
+        "title": "비상금 통장 따로 파둔 사람 있음?",
+        "views": 366,
+        "likes": 1,
+        "replies": 3,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18103440611434960",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgNEkbZm-Sp",
+        "timestamp": "2026-11-26T12:09:29+0000",
+        "title": "자취 시작할 때 혼자 산다고 야심차게 산 살림살이, 반 년 지나서 재고조",
+        "views": 107,
+        "likes": 2,
+        "replies": 3,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18078970085726797",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgMGxQIm9ir",
+        "timestamp": "2026-11-26T03:09:28+0000",
+        "title": "결혼자금 부모님한테 지원받는 사람 진짜 많다던데",
+        "views": 1348,
+        "likes": 3,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18144261895621740",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgKfxlpoEXA",
+        "timestamp": "2026-11-25T12:09:30+0000",
+        "title": "짠테크한다는 친구 가계부 보고 알게 된 거.txt",
+        "views": 163,
+        "likes": 2,
+        "replies": 3,
+        "reposts": 1,
+        "quotes": 0
+      },
+      {
+        "id": "17918522736518872",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgJh5VPDexV",
+        "timestamp": "2026-11-25T03:08:47+0000",
+        "title": "더치페이할 때 그 자리에서 바로 보내는 거랑 다음에 밥 사면서 퉁치는 거",
+        "views": 141,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18101745782438020",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgH67W4Fmxw",
+        "timestamp": "2026-11-24T12:09:03+0000",
+        "title": "저축률 30%라고 나름 뿌듯해했는데 계산이 틀렸더라.",
+        "views": 52,
+        "likes": 1,
+        "replies": 1,
+        "reposts": 1,
+        "quotes": 0
+      },
+      {
+        "id": "18114205550626217",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgFWDUfm22n",
+        "timestamp": "2026-11-23T12:08:19+0000",
+        "title": "명절 용돈 현금봉투에 빳빳한 새 지폐 넣어서 주는 집 아직 있음?",
+        "views": 368,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18359939095171096",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgEYkgjgFCi",
+        "timestamp": "2026-11-23T03:11:05+0000",
+        "title": "카드값 보고 소름 돋는 순간 3가지",
+        "views": 39,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      }
+    ]
+  }
+}
