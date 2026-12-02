@@ -1,0 +1,36 @@
+name: 릴스 게시 예약 알림
+
+# reels/<issue>.json 이 main 에 새로 올라오면(로컬 루틴이 예약) Slack 에 미리보기 주소를 보낸다.
+# 게시는 publish-reels.yml 이 그 날(slot) 18:00 KST 에 한다. 이 워크플로는 알림만 한다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reels/*.json'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Slack 미리보기 알림
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_MARKETING }}
+          BEFORE: ${{ github.event.before }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [ -z "${SLACK_WEBHOOK:-}" ] && { echo "SLACK_WEBHOOK_MARKETING 미설정 — 알림 생략"; exit 0; }
+          git cat-file -e "${BEFORE}^{commit}" 2>/dev/null || exit 0
+          for f in $(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'reels/*.json'); do
+            ISSUE=$(jq -r '.issue' "$f"); SLOT=$(jq -r '.slot' "$f"); TITLE=$(jq -r '.title' "$f")
+            SEC=$(jq -r '.durationSec // empty | floor' "$f")
+            URL="https://github.com/${REPO}/raw/reel/${ISSUE}/${ISSUE}.mp4"
+            MSG="🎬 [릴스] ${SLOT} 18시 인스타 자동 게시 예약: ${TITLE}${SEC:+ (${SEC}초)}"$'\n'"미리보기: ${URL}"$'\n'"멈추려면 18시 전에 말씀해 주세요."
+            jq -n --arg t "$MSG" '{text:$t}' | curl -sS -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK" || true
+          done

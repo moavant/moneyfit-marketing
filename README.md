@@ -25,6 +25,7 @@ state/     스레드 자동화 상태 기록 — 댓글 자동응답 처리분 +
 reels/          릴스 게시 예약 (JSON — issue·slot(게시일)·title·caption·thumbOffsetMs·facts)
 post-reel.mjs   릴스 게시(영상 공개 주소 → 처리 대기 → 게시, --dry-run 은 게시 안 함)
 .github/workflows/publish-reels.yml         릴스 자동 게시 (화·목 18:00 KST, state/reels-posted.json 멱등)
+.github/workflows/reels-preview.yml         릴스 예약 시 Slack 미리보기 알림
 ```
 
 ## 카드뉴스 만드는 법
