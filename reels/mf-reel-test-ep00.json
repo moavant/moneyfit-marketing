@@ -1,9 +1,0 @@
-{
-  "issue": "mf-reel-test-ep00",
-  "slot": "2099-01-01",
-  "title": "업로드 시험(게시 안 함)",
-  "caption": "업로드 시험용입니다. 이 컨테이너는 게시하지 않습니다.\n\n#시험",
-  "thumbOffsetMs": 1500,
-  "durationSec": 10.8,
-  "facts": []
-}
