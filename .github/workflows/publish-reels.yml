@@ -1,0 +1,134 @@
+name: 인스타 릴스 자동 게시
+
+# 화·목 18:00 KST — 그날 슬롯(slot)으로 준비된 reels/<issue>.json 하나를 릴스로 게시한다.
+#  · 영상(mp4)은 main 에 올리지 않는다. 만드는 쪽(로컬 루틴)이 `reel/<issue>` 브랜치(영상 한 개만 든 orphan)에
+#    올려 두고, 게시가 끝나면 이 워크플로가 그 브랜치를 지운다(카드뉴스 cards-cdn 과 같은 방식).
+#  · 멱등성: 게시 성공분은 state/reels-posted.json 에 기록한다 — 같은 issue 는 두 번 올리지 않는다.
+#  · 수동 실행: issue 를 넣으면 그 릴스, dry_run 이면 업로드·처리까지만 확인하고 게시하지 않는다.
+on:
+  schedule:
+    - cron: '0 9 * * 2,4'   # 화·목 09:00 UTC = 18:00 KST
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: '게시할 릴스 issue (예: mf-reel-2026-12-03-tulip). 비우면 오늘 슬롯'
+        required: false
+      dry_run:
+        description: '시험: 업로드·처리까지만 하고 게시하지 않음'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 최신 게시 기록 동기화 (재실행 중복 게시 방지)
+        run: |
+          git fetch origin main
+          git checkout FETCH_HEAD -- state/ reels/ 2>/dev/null || true
+
+      - name: 게시 대상 결정
+        id: target
+        env:
+          INPUT_ISSUE: ${{ inputs.issue }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: node scripts/reels-target.mjs
+
+      - name: 영상 받기
+        if: steps.target.outputs.found == 'true'
+        env:
+          ISSUE: ${{ steps.target.outputs.issue }}
+        run: |
+          set -euo pipefail
+          git fetch origin "refs/heads/reel/${ISSUE}"
+          git show "FETCH_HEAD:${ISSUE}.mp4" > "$RUNNER_TEMP/reel.mp4"
+          ls -l "$RUNNER_TEMP/reel.mp4"
+
+      - name: 릴스 게시
+        id: post
+        if: steps.target.outputs.found == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ISSUE: ${{ steps.target.outputs.issue }}
+          FILE: ${{ steps.target.outputs.file }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          VIDEO_URL: https://raw.githubusercontent.com/${{ github.repository }}/reel/${{ steps.target.outputs.issue }}/${{ steps.target.outputs.issue }}.mp4
+        run: |
+          set -euo pipefail
+          FLAG=""; [ "${DRY_RUN:-false}" = "true" ] && FLAG="--dry-run"
+          node post-reel.mjs "$FILE" "$RUNNER_TEMP/reel.mp4" $FLAG | tee "$RUNNER_TEMP/post.log"
+          RESULT=$(grep '^RESULT ' "$RUNNER_TEMP/post.log" | tail -1 | sed 's/^RESULT //')
+          echo "permalink=$(echo "$RESULT" | jq -r '.permalink // ""')" >> "$GITHUB_OUTPUT"
+          echo "media=$(echo "$RESULT" | jq -r '.mediaId // ""')" >> "$GITHUB_OUTPUT"
+
+      - name: 게시 기록 + 영상 브랜치 지우기
+        if: steps.target.outputs.found == 'true' && inputs.dry_run != true
+        env:
+          ISSUE: ${{ steps.target.outputs.issue }}
+          MEDIA: ${{ steps.post.outputs.media }}
+          LINK: ${{ steps.post.outputs.permalink }}
+        run: |
+          set -euo pipefail
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          for i in 1 2 3; do
+            git fetch origin main && git checkout -q -B main FETCH_HEAD
+            node -e '
+              const fs=require("fs"),p="state/reels-posted.json";
+              const s=fs.existsSync(p)?JSON.parse(fs.readFileSync(p,"utf8")):{};
+              s[process.env.ISSUE]={mediaId:process.env.MEDIA,permalink:process.env.LINK||null,postedAt:new Date().toISOString()};
+              fs.mkdirSync("state",{recursive:true});fs.writeFileSync(p,JSON.stringify(s,null,2)+"\n");'
+            git add state/reels-posted.json
+            git commit -qm "chore(reels): 게시 기록 ${ISSUE} [skip ci]"
+            git push -q origin main && break
+            sleep 5
+          done
+          git push -q origin --delete "reel/${ISSUE}" || echo "::warning::영상 브랜치 지우기 실패(게시는 완료)"
+
+      - name: Slack 보고 (게시 완료)
+        if: steps.target.outputs.found == 'true' && success()
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_MARKETING }}
+          FILE: ${{ steps.target.outputs.file }}
+          LINK: ${{ steps.post.outputs.permalink }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          [ -z "${SLACK_WEBHOOK:-}" ] && { echo "SLACK_WEBHOOK_MARKETING 미설정 — 보고 생략"; exit 0; }
+          TITLE=$(jq -r '.title // .issue' "$FILE")
+          if [ "${DRY_RUN:-false}" = "true" ]; then MSG="🧪 [릴스] 시험 통과(게시 안 함): ${TITLE}"; else MSG="🎬 [릴스] 인스타에 올렸습니다: ${TITLE} ${LINK}"; fi
+          jq -n --arg t "$MSG" '{text:$t}' | curl -sS -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK" || true
+
+      - name: Slack 보고 (오늘 릴스 없음)
+        if: steps.target.outputs.found == 'false' && github.event_name == 'schedule'
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_MARKETING }}
+        run: |
+          [ -z "${SLACK_WEBHOOK:-}" ] && exit 0
+          jq -n --arg t "⚠️ [릴스] 오늘 18시에 올릴 릴스가 준비되지 않아 건너뛰었습니다(만드는 루틴 확인 필요)." '{text:$t}' \
+            | curl -sS -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK" || true
+
+      - name: Slack 보고 (게시 실패)
+        if: failure()
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_MARKETING }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -z "${SLACK_WEBHOOK:-}" ] && exit 0
+          jq -n --arg t "🔴 [릴스] 게시 실패 — ${RUN}" '{text:$t}' \
+            | curl -sS -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK" || true

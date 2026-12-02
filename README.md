@@ -4,6 +4,7 @@
 
 - **인스타그램** = 카드뉴스(이미지 캐러셀). 돈 관리·경제 상식 카드뉴스를 HTML/CSS로 만들어 자동 게시.
 - **스레드** = 참여형 텍스트 전용(이미지 없음). 별도 클라우드 루틴이 글을 쓰고, 이 레포의 워크플로가 게시·지표수집·답글응답을 담당.
+- **인스타 릴스** = 화·목 18:00 KST 「돈의 흑역사」 잉크 카툰 쇼츠(2026-12-02~). 로컬 루틴이 영상을 만들어 `reel/<issue>` 브랜치(영상 한 개)와 `reels/<issue>.json`(캡션·게시일)을 올리고, `publish-reels.yml` 이 그날 18시에 게시한 뒤 영상 브랜치를 지운다. 카드뉴스(월·수·금)와 겹치지 않는다.
 
 > **이미지는 깃에 올리지 않습니다.** 깃엔 템플릿(코드)과 글(콘텐츠)만 — 항상 가볍습니다. 완성 이미지는 자동 렌더링해 다운로드로 받습니다.
 
@@ -21,6 +22,9 @@ state/     스레드 자동화 상태 기록 — 댓글 자동응답 처리분 +
 .github/workflows/publish-threads.yml       스레드 참여형 텍스트 게시 (threads/posts/ 추가 시)
 .github/workflows/threads-metrics.yml       스레드 일간 지표 수집 (매일 10:30 KST)
 .github/workflows/reply-threads-comments.yml 스레드 댓글 자동응답(15분마다)
+reels/          릴스 게시 예약 (JSON — issue·slot(게시일)·title·caption·thumbOffsetMs·facts)
+post-reel.mjs   릴스 게시(이어 올리기 → 처리 대기 → 게시, --dry-run 은 게시 안 함)
+.github/workflows/publish-reels.yml         릴스 자동 게시 (화·목 18:00 KST, state/reels-posted.json 멱등)
 ```
 
 ## 카드뉴스 만드는 법
