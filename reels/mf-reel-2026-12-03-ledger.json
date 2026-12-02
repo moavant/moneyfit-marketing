@@ -1,0 +1,66 @@
+{
+  "issue": "mf-reel-2026-12-03-ledger",
+  "slot": "2026-12-03",
+  "title": "부자의 한 수 1화 — 열여섯 살의 장부",
+  "caption": "부자의 한 수 1화 — 열여섯 살의 장부\n\n1855년, 열여섯 살 존 록펠러는 장부 적는 일로 첫 직장을 얻었습니다.\n그 무렵부터 번 돈, 쓴 돈, 남에게 준 돈까지 작은 장부 '장부 A'에 적었고, 큰 부자가 된 뒤에도 그 장부를 평생 간직했죠.\n어제 쓴 돈, 얼마였는지 기억나시나요?\n\n💡 오늘의 한 수: 오늘 쓴 돈, 한 줄이라도 적어 보세요.\n\n📚 참고: 록펠러 회고록(1909), PBS 아메리칸 익스피리언스, TIME(1928)\n\n#부자의한수 #부자습관 #돈공부 #머니핏 #가계부",
+  "thumbOffsetMs": 1000,
+  "durationSec": 34.5,
+  "facts": [
+    {
+      "claim": "열여섯 살(1855년 9월)에 클리블랜드의 상사에서 장부 보조로 첫 직장을 얻었다",
+      "sources": [
+        "https://www.pbs.org/wgbh/americanexperience/features/rockefellers-john",
+        "https://en.wikipedia.org/wiki/John_D._Rockefeller"
+      ]
+    },
+    {
+      "claim": "그 무렵부터 자기 돈을 작은 장부 'Ledger A'에 적었다",
+      "sources": [
+        "https://www.pbs.org/wgbh/americanexperience/features/rockefellers-timeline",
+        "https://content.time.com/time/subscriber/article/0,33009,731797,00.html"
+      ]
+    },
+    {
+      "claim": "장부 이름은 'Ledger A'다(본인 회고록)",
+      "sources": [
+        "https://archive.org/details/randomreminiscen00rockuoft",
+        "https://www.pbs.org/wgbh/americanexperience/features/rockefellers-timeline"
+      ]
+    },
+    {
+      "claim": "석 달 일하고 처음 받은 돈은 50달러다",
+      "sources": [
+        "https://hackernoon.com/random-reminiscences-of-men-and-events-chapter-ii-starting-at-work",
+        "https://en.wikipedia.org/wiki/John_D._Rockefeller"
+      ]
+    },
+    {
+      "claim": "번 돈·쓴 돈·남에게 준 돈까지 빠짐없이 적었다",
+      "sources": [
+        "https://www.pbs.org/wgbh/americanexperience/features/rockefellers-timeline",
+        "https://archive.org/details/randomreminiscen00rockuoft"
+      ]
+    },
+    {
+      "claim": "세월이 흘러 미국에서 손꼽히는 부자가 됐다",
+      "sources": [
+        "https://en.wikipedia.org/wiki/John_D._Rockefeller",
+        "https://www.pbs.org/wgbh/americanexperience/features/rockefellers-john"
+      ]
+    },
+    {
+      "claim": "그 작은 장부를 평생 간직했다",
+      "sources": [
+        "https://anbhf.org/laureates/j-d-rockefeller/",
+        "https://archive.org/details/randomreminiscen00rockuoft"
+      ]
+    },
+    {
+      "claim": "일흔 무렵(1909년) 쓴 회고록에 '그 작은 책은 지금도 간직하고 있다'(this little volume is still preserved)고 적었다",
+      "sources": [
+        "https://archive.org/details/randomreminiscen00rockuoft",
+        "https://hackernoon.com/random-reminiscences-of-men-and-events-chapter-ii-the-difficult-art-of-getting"
+      ]
+    }
+  ]
+}
