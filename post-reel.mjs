@@ -2,7 +2,9 @@
 // 인스타그램 릴스 자동 게시 — reels/<issue>.json(캡션·표지 시점) + mp4 → 릴스 게시
 // 사용: node post-reel.mjs <reels/<issue>.json> <영상.mp4> [--dry-run]
 //   --dry-run: 업로드·처리(FINISHED)까지만 확인하고 게시하지 않는다(컨테이너는 24시간 뒤 자동 만료).
-// 환경변수: IG_ACCESS_TOKEN(필수, 절대 출력하지 않음) · VIDEO_URL(선택 — 이어 올리기가 막히면 이 주소로 대신 올림)
+// 환경변수: IG_ACCESS_TOKEN(필수, 절대 출력하지 않음) · VIDEO_URL(필수 — 인스타가 가져갈 영상 공개 주소, reel/<issue> 브랜치 raw)
+//   인스타 로그인 API(graph.instagram.com)는 이어 올리기(upload_type=resumable)를 받지 않아(2026-12-02 시험: 'video_url is required')
+//   공개 주소 방식만 쓴다. 영상 파일 인자는 크기 확인·기록용.
 // 결과: 마지막 줄에 `RESULT {"mediaId","permalink"}` 를 찍는다(워크플로가 읽음).
 import { readFileSync, statSync } from 'node:fs';
 
@@ -60,23 +62,6 @@ async function api(method, path, params = {}) {
   }
 }
 
-// 이어 올리기(resumable): 영상 파일을 인스타 업로드 서버로 바로 보낸다(공개 주소 필요 없음).
-async function uploadResumable(igId, base) {
-  const c = await api('POST', `${igId}/media`, { ...base, upload_type: 'resumable' });
-  const uri = c.uri || `https://rupload.facebook.com/ig-api-upload/${VER}/${c.id}`;
-  const buf = readFileSync(videoPath);
-  const res = await fetch(uri, {
-    method: 'POST',
-    headers: { Authorization: `OAuth ${TOKEN}`, offset: '0', file_size: String(buf.length) },
-    body: buf,
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json.success === false) {
-    throw new Error(`영상 올리기 실패: ${json?.debug_info?.message || json?.error?.message || ('HTTP ' + res.status)}`);
-  }
-  return c.id;
-}
-
 async function waitReady(id, maxMs = 15 * 60 * 1000) {
   const start = Date.now();
   let last = '';
@@ -104,15 +89,9 @@ const base = {
 };
 if (Number.isFinite(meta.thumbOffsetMs)) base.thumb_offset = String(Math.round(meta.thumbOffsetMs));
 
-let creationId;
-try {
-  creationId = await uploadResumable(IGID, base);
-  console.log('  · 이어 올리기 완료');
-} catch (e) {
-  if (!process.env.VIDEO_URL) throw e;
-  console.error(`  · 이어 올리기 실패(${e.message}) → 공개 주소로 다시 시도`);
-  creationId = (await api('POST', `${IGID}/media`, { ...base, video_url: process.env.VIDEO_URL })).id;
-}
+if (!process.env.VIDEO_URL) { console.error('✗ VIDEO_URL 환경변수가 없습니다.'); process.exit(1); }
+const creationId = (await api('POST', `${IGID}/media`, { ...base, video_url: process.env.VIDEO_URL })).id;
+console.log('  · 컨테이너 생성 — 인스타가 영상을 가져가는 중');
 
 await waitReady(creationId);
 if (DRY) {

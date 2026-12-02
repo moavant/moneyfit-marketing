@@ -23,7 +23,7 @@ state/     스레드 자동화 상태 기록 — 댓글 자동응답 처리분 +
 .github/workflows/threads-metrics.yml       스레드 일간 지표 수집 (매일 10:30 KST)
 .github/workflows/reply-threads-comments.yml 스레드 댓글 자동응답(15분마다)
 reels/          릴스 게시 예약 (JSON — issue·slot(게시일)·title·caption·thumbOffsetMs·facts)
-post-reel.mjs   릴스 게시(이어 올리기 → 처리 대기 → 게시, --dry-run 은 게시 안 함)
+post-reel.mjs   릴스 게시(영상 공개 주소 → 처리 대기 → 게시, --dry-run 은 게시 안 함)
 .github/workflows/publish-reels.yml         릴스 자동 게시 (화·목 18:00 KST, state/reels-posted.json 멱등)
 ```
 
