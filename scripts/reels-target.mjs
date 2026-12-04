@@ -29,6 +29,8 @@ if (input) {
   pick = all.find((r) => r.slot === today && !posted[r.issue]);
 }
 
+// 오늘 슬롯을 이미 올렸는지(예비 실행이 '오늘 릴스 없음' 경고를 잘못 보내지 않게)
+out('posted_today', all.some((r) => r.slot === today && posted[r.issue]) ? 'true' : 'false');
 if (!pick) { console.log(`오늘(${today}) 게시할 릴스 없음`); out('found', 'false'); process.exit(0); }
 if (posted[pick.issue] && !dry) {
   console.log(`이미 게시됨: ${pick.issue} (${posted[pick.issue].permalink || ''}) — 중복 게시 안 함`);
