@@ -1,0 +1,107 @@
+{
+  "weekKey": "2026-W49",
+  "label": "11/30~12/6",
+  "rangeStartIso": "2026-11-29T15:00:00.000Z",
+  "rangeEndIso": "2026-12-06T15:00:00.000Z",
+  "collectedAtIso": "2026-12-07T06:14:52.968Z",
+  "instagram": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 238,
+    "posts": 4,
+    "reach": 353,
+    "views": 469,
+    "saved": 1,
+    "interactions": 12,
+    "truncated": false,
+    "media": [
+      {
+        "id": "17882663757633082",
+        "permalink": "https://www.instagram.com/p/DghWpsSHNYv/",
+        "timestamp": "2026-12-04T09:12:16+0000",
+        "title": "연말이 되면 '내년엔 돈 좀 모아야지' 싶은데, 막상 목표 금액을 정하기",
+        "reach": 9,
+        "views": 24,
+        "saved": 0,
+        "totalInteractions": 2
+      },
+      {
+        "id": "18156950170529141",
+        "permalink": "https://www.instagram.com/reel/Dgg5gxHy72M/",
+        "timestamp": "2026-12-04T04:58:00+0000",
+        "title": "부자의 한 수 1화 — 열여섯 살의 장부",
+        "reach": 324,
+        "views": 378,
+        "saved": 1,
+        "totalInteractions": 8
+      },
+      {
+        "id": "18217821955362980",
+        "permalink": "https://www.instagram.com/p/DgcNGcYm6Ex/",
+        "timestamp": "2026-12-02T09:12:36+0000",
+        "title": "연말정산 때 카드만 챙기고 의료비·교육비 공제는 깜빡하기 쉬워요 🏥📚",
+        "reach": 10,
+        "views": 38,
+        "saved": 0,
+        "totalInteractions": 0
+      },
+      {
+        "id": "18113794937240052",
+        "permalink": "https://www.instagram.com/p/DgXDZZFFjWG/",
+        "timestamp": "2026-11-30T09:11:37+0000",
+        "title": "12월엔 카드 쓰는 '방법'만 바꿔도 연말정산 환급액이 달라질 수 있어요",
+        "reach": 10,
+        "views": 29,
+        "saved": 0,
+        "totalInteractions": 2
+      }
+    ]
+  },
+  "threads": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 44,
+    "posts": 3,
+    "views": 340,
+    "likes": 1,
+    "replies": 9,
+    "reposts": 0,
+    "quotes": 0,
+    "truncated": false,
+    "media": [
+      {
+        "id": "18139854937735322",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgY-39MjDiY",
+        "timestamp": "2026-12-01T03:10:37+0000",
+        "title": "자취방 계약 끝날 때마다 무조건 이사 가는 사람 있음?",
+        "views": 50,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18071022599622611",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgXX3GZoMRn",
+        "timestamp": "2026-11-30T12:10:28+0000",
+        "title": "구독료 자체 금액 말고, 작년이랑 비교했을 때 오른 금액만 따로 더해봤음",
+        "views": 51,
+        "likes": 0,
+        "replies": 3,
+        "reposts": 0,
+        "quotes": 0
+      },
+      {
+        "id": "18400738429202998",
+        "permalink": "https://www.threads.com/@moneyfit.moavant/post/DgWZ7vJjieh",
+        "timestamp": "2026-11-30T03:09:19+0000",
+        "title": "카드값 알림 오면 바로 확인하는 사람 있음?",
+        "views": 239,
+        "likes": 1,
+        "replies": 5,
+        "reposts": 0,
+        "quotes": 0
+      }
+    ]
+  }
+}
