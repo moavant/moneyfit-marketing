@@ -6,8 +6,11 @@ name: 인스타 릴스 자동 게시
 #  · 멱등성: 게시 성공분은 state/reels-posted.json 에 기록한다 — 같은 issue 는 두 번 올리지 않는다.
 #  · 수동 실행: issue 를 넣으면 그 릴스, dry_run 이면 업로드·처리까지만 확인하고 게시하지 않는다.
 on:
-  # GitHub 예약 실행은 정각에 자주 밀리거나 빠진다(2026-12-03 18시 실행이 아예 안 떠 1화를 못 올림).
-  # 정각을 피해 네 번 건다 — 먼저 뜬 실행이 올리고, 뒤 실행은 state/reels-posted.json 을 보고 건너뛴다.
+  # GitHub 예약 실행은 정각에 자주 밀리거나 빠진다(2026-12-03 18시 실행이 아예 안 떠 1화를 못 올림,
+  # 2026-12-08 네 번 모두 12시간 늦게 떠 날짜가 넘어가 2화를 못 찾음).
+  # 그래서 주 트리거는 사장님 맥의 launchd(화·목 18:05, workflow_dispatch — ink-cartoon/series/moneyfit/kick-publish.sh)이고,
+  # 아래 예약은 예비다. 먼저 뜬 실행이 올리고, 뒤 실행은 state/reels-posted.json 을 보고 건너뛴다.
+  # 늦게 떠 날짜를 넘겨도 reels-target.mjs 가 어제 슬롯 중 안 올린 것을 찾아 올린다.
   # '오늘 릴스 없음' Slack 은 마지막 실행(10:17 UTC)에서만 보낸다. 바꿀 때 아래 조건의 cron 문자열도 같이 바꾼다.
   schedule:
     - cron: '7 9 * * 2,4'    # 화·목 18:07 KST
@@ -114,14 +117,17 @@ jobs:
           FILE: ${{ steps.target.outputs.file }}
           LINK: ${{ steps.post.outputs.permalink }}
           DRY_RUN: ${{ inputs.dry_run }}
+          LATE: ${{ steps.target.outputs.late }}
+          SLOT: ${{ steps.target.outputs.slot }}
         run: |
           [ -z "${SLACK_WEBHOOK:-}" ] && { echo "SLACK_WEBHOOK_MARKETING 미설정 — 보고 생략"; exit 0; }
           TITLE=$(jq -r '.title // .issue' "$FILE")
-          if [ "${DRY_RUN:-false}" = "true" ]; then MSG="🧪 [릴스] 시험 통과(게시 안 함): ${TITLE}"; else MSG="🎬 [릴스] 인스타에 올렸습니다: ${TITLE} ${LINK}"; fi
+          NOTE=""; [ "${LATE:-false}" = "true" ] && NOTE=" (${SLOT} 18시 예약분을 늦게 올림)"
+          if [ "${DRY_RUN:-false}" = "true" ]; then MSG="🧪 [릴스] 시험 통과(게시 안 함): ${TITLE}"; else MSG="🎬 [릴스] 인스타에 올렸습니다${NOTE}: ${TITLE} ${LINK}"; fi
           jq -n --arg t "$MSG" '{text:$t}' | curl -sS -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK" || true
 
       - name: Slack 보고 (오늘 릴스 없음)
-        if: steps.target.outputs.found == 'false' && steps.target.outputs.posted_today != 'true' && github.event_name == 'schedule' && github.event.schedule == '17 10 * * 2,4'
+        if: steps.target.outputs.found == 'false' && steps.target.outputs.posted_recent != 'true' && github.event_name == 'schedule' && github.event.schedule == '17 10 * * 2,4'
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_MARKETING }}
         run: |
