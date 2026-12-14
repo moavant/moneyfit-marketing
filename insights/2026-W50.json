@@ -1,0 +1,83 @@
+{
+  "weekKey": "2026-W50",
+  "label": "12/7~12/13",
+  "rangeStartIso": "2026-12-06T15:00:00.000Z",
+  "rangeEndIso": "2026-12-13T15:00:00.000Z",
+  "collectedAtIso": "2026-12-14T12:27:55.206Z",
+  "instagram": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 236,
+    "posts": 5,
+    "reach": 412,
+    "views": 550,
+    "saved": 0,
+    "interactions": 10,
+    "truncated": false,
+    "media": [
+      {
+        "id": "18355478842281480",
+        "permalink": "https://www.instagram.com/p/DgzYOajjekz/",
+        "timestamp": "2026-12-11T09:12:19+0000",
+        "title": "요즘 부수입 생기셨나요? 💰",
+        "reach": 9,
+        "views": 26,
+        "saved": 0,
+        "totalInteractions": 2
+      },
+      {
+        "id": "18043983347647855",
+        "permalink": "https://www.instagram.com/reel/DgwypCUh9k4/",
+        "timestamp": "2026-12-10T09:06:09+0000",
+        "title": "부자의 한 수 3화 — 안전핀 외투의 800만 달러",
+        "reach": 116,
+        "views": 136,
+        "saved": 0,
+        "totalInteractions": 1
+      },
+      {
+        "id": "18111745892622565",
+        "permalink": "https://www.instagram.com/p/DguOiYYG7-o/",
+        "timestamp": "2026-12-09T09:11:27+0000",
+        "title": "전통시장이나 동네 가게에서 결제할 때, 혹시 아직도 카드만 쓰고 있나요?",
+        "reach": 14,
+        "views": 40,
+        "saved": 0,
+        "totalInteractions": 2
+      },
+      {
+        "id": "18104853428396222",
+        "permalink": "https://www.instagram.com/reel/Dgta5ZXpDY_/",
+        "timestamp": "2026-12-09T01:40:33+0000",
+        "title": "부자의 한 수 2화 — 상을 거절한 장사꾼",
+        "reach": 262,
+        "views": 310,
+        "saved": 0,
+        "totalInteractions": 3
+      },
+      {
+        "id": "17949240849368987",
+        "permalink": "https://www.instagram.com/p/DgpFBNzG2Rg/",
+        "timestamp": "2026-12-07T09:12:08+0000",
+        "title": "연말이 되면 '내년엔 진짜 돈 모아야지' 결심하지만, 막상 2월이면 흐지",
+        "reach": 11,
+        "views": 38,
+        "saved": 0,
+        "totalInteractions": 2
+      }
+    ]
+  },
+  "threads": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 43,
+    "posts": 0,
+    "views": null,
+    "likes": null,
+    "replies": null,
+    "reposts": null,
+    "quotes": null,
+    "truncated": false,
+    "media": []
+  }
+}
