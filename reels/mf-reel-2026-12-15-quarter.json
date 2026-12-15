@@ -1,0 +1,84 @@
+{
+  "issue": "mf-reel-2026-12-15-quarter",
+  "slot": "2026-12-15",
+  "title": "부자의 한 수 4화 — 월급 4분의 1부터 뗀 교수",
+  "caption": "부자의 한 수 4화 — 월급 4분의 1부터 뗀 교수\n\n일본 메이지 시대의 대학 교수 혼다 세이로쿠는 스물다섯 살부터, 월급이 들어오면 4분의 1을 먼저 떼어 저축했습니다.\n월말엔 깨소금 밥으로 버텼지만 마흔 무렵엔 이자와 배당이 월급보다 많아졌고, 그 재산 대부분을 학교와 공공 기관에 내놓았죠.\n여러분은 월급날, 무엇부터 하시나요?\n\n💡 오늘의 한 수: 월급날엔, 쓰기 전에 먼저 떼어 두세요.\n\n📚 참고: 사이타마현, 일본어 위키백과, 프레지던트 온라인\n\n#부자의한수 #부자습관 #돈공부 #머니핏 #저축습관",
+  "thumbOffsetMs": 1200,
+  "durationSec": 39.9,
+  "facts": [
+    {
+      "claim": "공원을 설계하던 일본의 대학 교수(도쿄제국대학 농과대학 교수, 히비야 공원 설계)",
+      "sources": [
+        "https://ja.wikipedia.org/wiki/本多静六",
+        "https://www.pref.saitama.lg.jp/a0905/honndaseiroku.html",
+        "https://president.jp/articles/-/111182"
+      ]
+    },
+    {
+      "claim": "스물다섯 살에 저축 규칙을 정했다",
+      "sources": [
+        "https://www.daiwa.jp/lp_dc/ideco/column/article_159/",
+        "https://president.jp/articles/-/111182"
+      ]
+    },
+    {
+      "claim": "월급이 들어오면 4분의 1은 쓰기 전에 먼저 떼어 저축했다",
+      "sources": [
+        "https://www.daiwa.jp/lp_dc/ideco/column/article_159/",
+        "https://ja.wikipedia.org/wiki/本多静六",
+        "https://media.rakuten-sec.net/articles/-/42247"
+      ]
+    },
+    {
+      "claim": "보너스 같은 임시 수입은 통째로 저축했다",
+      "sources": [
+        "https://www.bk.mufg.jp/column/shisan_unyo/0020.html",
+        "https://media.rakuten-sec.net/articles/-/42247",
+        "https://president.jp/articles/-/111182"
+      ]
+    },
+    {
+      "claim": "월말이면 밥상에 깨소금뿐이라 아이들이 울상을 지었다",
+      "sources": [
+        "https://www.daiwa.jp/lp_dc/ideco/column/article_159/",
+        "https://media.rakuten-sec.net/articles/-/42247"
+      ]
+    },
+    {
+      "claim": "모은 돈을 여러 사업에 나눠 넣었다",
+      "sources": [
+        "https://president.jp/articles/-/111182",
+        "https://ja.wikipedia.org/wiki/本多静六"
+      ]
+    },
+    {
+      "claim": "마흔 살 무렵 이자와 배당이 월급보다 많아졌다",
+      "sources": [
+        "https://media.rakuten-sec.net/articles/-/42247",
+        "https://president.jp/articles/-/111182"
+      ]
+    },
+    {
+      "claim": "대학을 떠날 무렵 재산은 지금 돈으로 100억 엔쯤이라고 한다",
+      "sources": [
+        "https://president.jp/articles/-/111182",
+        "https://www.bk.mufg.jp/column/shisan_unyo/0020.html"
+      ]
+    },
+    {
+      "claim": "그 재산 대부분을 학교와 공공 기관에 내놓았다",
+      "sources": [
+        "https://ja.wikipedia.org/wiki/本多静六",
+        "https://www.hanmoto.com/bd/isbn/9784408551227",
+        "https://www.pref.saitama.lg.jp/a0905/honndaseiroku.html"
+      ]
+    },
+    {
+      "claim": "그가 내놓은 숲이 지금도 학생들 장학금이 된다(1930년 사이타마현 기증, 1954년부터 대여)",
+      "sources": [
+        "https://www.pref.saitama.lg.jp/a0905/hondashogakukinboshu2.html",
+        "https://ja.wikipedia.org/wiki/本多静六"
+      ]
+    }
+  ]
+}
