@@ -16,7 +16,7 @@ jobs:
           set -euo pipefail
           echo "::add-mask::$CODE"
           echo "::add-mask::$APP_SECRET"
-          SHORT_JSON=$(curl -sS -X POST https://api.instagram.com/oauth/access_token --data-urlencode client_id=3967433546720630 --data-urlencode client_secret="$APP_SECRET" --data-urlencode grant_type=authorization_code --data-urlencode redirect_uri=https://developers.facebook.com/instagram/token_generator/oauth/ --data-urlencode code="$CODE")
+          SHORT_JSON=$(curl -sS -X POST https://api.instagram.com/oauth/access_token --data-urlencode client_id=3967433546720630 --data-urlencode client_secret="$APP_SECRET" --data-urlencode grant_type=authorization_code --data-urlencode redirect_uri=https://github.com/moavant/moneyfit-marketing --data-urlencode code="$CODE")
           SHORT=$(printf '%s' "$SHORT_JSON" | jq -r '.access_token // empty')
           if [ -z "$SHORT" ]; then echo "short token exchange failed"; printf '%s' "$SHORT_JSON" | jq -r '.error_message // .error // "unknown error"'; exit 1; fi
           echo "::add-mask::$SHORT"
