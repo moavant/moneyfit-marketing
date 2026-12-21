@@ -1,0 +1,93 @@
+{
+  "weekKey": "2026-W51",
+  "label": "12/14~12/20",
+  "rangeStartIso": "2026-12-13T15:00:00.000Z",
+  "rangeEndIso": "2026-12-20T15:00:00.000Z",
+  "collectedAtIso": "2026-12-21T03:58:09.476Z",
+  "instagram": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 236,
+    "posts": 6,
+    "reach": 2660,
+    "views": 3048,
+    "saved": 2,
+    "interactions": 35,
+    "truncated": false,
+    "media": [
+      {
+        "id": "18037367120683241",
+        "permalink": "https://www.instagram.com/p/DhFnz5akWKJ/",
+        "timestamp": "2026-12-18T11:14:53+0000",
+        "title": "겨울 시즌 스키장 가실 계획이신가요? ⛷️",
+        "reach": 10,
+        "views": 38,
+        "saved": 0,
+        "totalInteractions": 2
+      },
+      {
+        "id": "18184544125451568",
+        "permalink": "https://www.instagram.com/reel/DhDhRO0vSVb/",
+        "timestamp": "2026-12-17T15:39:37+0000",
+        "title": "태블릿 하나 샀을 뿐인데 키보드, 펜, 필름까지 풀세팅 완료 😅",
+        "reach": 452,
+        "views": 507,
+        "saved": 0,
+        "totalInteractions": 8
+      },
+      {
+        "id": "18121010834032407",
+        "permalink": "https://www.instagram.com/reel/DhC0N00MaKI/",
+        "timestamp": "2026-12-17T09:05:49+0000",
+        "title": "부자의 한 수 5화 — 더 모으지 마라",
+        "reach": 1084,
+        "views": 1155,
+        "saved": 1,
+        "totalInteractions": 9
+      },
+      {
+        "id": "18355753501284767",
+        "permalink": "https://www.instagram.com/p/DhAQKd0kdBs/",
+        "timestamp": "2026-12-16T09:11:59+0000",
+        "title": "연말연시, 계모임·모임 많아지는 시즌이죠 💰",
+        "reach": 10,
+        "views": 43,
+        "saved": 0,
+        "totalInteractions": 2
+      },
+      {
+        "id": "18134305444861836",
+        "permalink": "https://www.instagram.com/reel/Dg9qprFRCVp/",
+        "timestamp": "2026-12-15T09:06:10+0000",
+        "title": "부자의 한 수 4화 — 월급 4분의 1부터 뗀 교수",
+        "reach": 1091,
+        "views": 1265,
+        "saved": 1,
+        "totalInteractions": 12
+      },
+      {
+        "id": "17970747585243193",
+        "permalink": "https://www.instagram.com/p/Dg7GeTOkeZ3/",
+        "timestamp": "2026-12-14T09:11:10+0000",
+        "title": "새해 다짐으로 헬스장 1년치 끊으려고 하시나요? 🏋️",
+        "reach": 13,
+        "views": 40,
+        "saved": 0,
+        "totalInteractions": 2
+      }
+    ]
+  },
+  "threads": {
+    "collected": true,
+    "username": "moneyfit.moavant",
+    "followers": 45,
+    "posts": 0,
+    "views": null,
+    "likes": null,
+    "replies": null,
+    "reposts": null,
+    "quotes": null,
+    "truncated": false,
+    "media": []
+  }
+}
