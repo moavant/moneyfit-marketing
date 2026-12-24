@@ -1,0 +1,93 @@
+{
+  "issue": "mf-reel-2026-12-24-fuggerei",
+  "slot": "2026-12-24",
+  "title": "부자의 한 수 7화 — 500년 동안 안 오른 집세",
+  "caption": "부자의 한 수 7화 — 500년 동안 안 오른 집세\n\n1516년, '부자'라는 별명이 붙은 야코프 푸거는 독일 아우크스부르크에 형편이 어려운 이웃이 살 작은 마을을 짓기 시작했습니다.\n집세는 1년에 1굴덴, 지금 돈으로 0.88유로. 마을을 꾸려 갈 기금을 따로 떼어 둔 덕에, 전쟁 때 크게 부서지고도 다시 지었고 집세는 지금도 그대로입니다.\n여러분이 오래 남을 곳에 쓰고 싶은 돈은 어디인가요?\n\n💡 오늘의 한 수: 돈을 쓰기 전에, 오래 남을 곳인지 한 번 물어보세요.\n\n📚 참고: 푸거 재단, 미국 의회도서관 법률 블로그, 위키백과 「Fuggerei」\n\n#부자의한수 #부자습관 #돈공부 #머니핏 #오래가는돈",
+  "thumbOffsetMs": 1000,
+  "durationSec": 38.8,
+  "facts": [
+    {
+      "claim": "500년째 집세가 1유로도 안 된다(1년에 0.88유로, 1521년과 같은 액수)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/",
+        "https://fugger.de/en/fuggerei"
+      ]
+    },
+    {
+      "claim": "한 달이 아니라 1년 치 집세다",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/",
+        "https://fugger.de/en/fuggerei"
+      ]
+    },
+    {
+      "claim": "500년 전, 독일 아우크스부르크",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://fugger.de/en/fuggerei"
+      ]
+    },
+    {
+      "claim": "'부자'라는 별명이 붙은 야코프 푸거",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jakob_Fugger",
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/"
+      ]
+    },
+    {
+      "claim": "1516년, 형편이 어려운 이웃이 살 작은 마을을 짓기 시작했다",
+      "sources": [
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/",
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://fugger.de/en/fuggerei"
+      ]
+    },
+    {
+      "claim": "집세는 1년에 1굴덴, 지금 돈으로 0.88유로",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/"
+      ]
+    },
+    {
+      "claim": "마을을 꾸려 갈 돈을 기금(재단)으로 따로 떼어 두었다",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/"
+      ]
+    },
+    {
+      "claim": "전쟁 때 폭격으로 크게 부서졌어도 다시 지었다",
+      "sources": [
+        "https://www.fugger.de/en/fuggerei/reconstruction-after-the-bombing-raid",
+        "https://en.wikipedia.org/wiki/Fuggerei"
+      ]
+    },
+    {
+      "claim": "지금도 기금의 숲(임업)에서 나는 돈으로 꾸려 간다",
+      "sources": [
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/",
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://www.fugger.de/en/fuggerei/reconstruction-after-the-bombing-raid"
+      ]
+    },
+    {
+      "claim": "모차르트의 증조할아버지(석공 프란츠 모차르트)도 이 마을에 살았다",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fuggerei",
+        "https://en.wikipedia.org/wiki/Franz_Mozart",
+        "https://www.frommers.com/destinations/augsburg/attractions/fuggerei/"
+      ]
+    },
+    {
+      "claim": "오늘도 집세는 그대로 0.88유로",
+      "sources": [
+        "https://fugger.de/en/fuggerei",
+        "https://blogs.loc.gov/law/2021/08/500-year-anniversary-of-the-fuggerei-the-oldest-social-housing-complex-in-the-world/",
+        "https://en.wikipedia.org/wiki/Fuggerei"
+      ]
+    }
+  ]
+}
