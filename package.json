@@ -6,11 +6,11 @@
   "description": "머니핏 가계부 카드뉴스 마케팅 — HTML/CSS 템플릿 → PNG 카드 자동 렌더",
   "scripts": {
     "render": "node render.mjs",
+    "test": "node scripts/__tests__/collect-insights.test.mjs && node scripts/__tests__/post-thread-text.test.mjs && node scripts/__tests__/workflows.test.mjs",
     "postinstall": "playwright install chromium"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.120.0",
     "playwright": "^1.48.0",
-    "zod": "^4.4.3"
+    "pretendard": "1.3.9"
   }
 }

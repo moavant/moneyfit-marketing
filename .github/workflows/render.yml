@@ -8,37 +8,46 @@ on:
       - 'templates/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          persist-credentials: false
           fetch-depth: 0   # 직전 커밋과 비교해 "이번에 새로 추가된 콘텐츠"만 골라내기 위함
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
       - name: 의존성 설치 (Playwright + 크로미움)
         run: |
-          npm install
+          npm ci --ignore-scripts
           npx playwright install --with-deps chromium
       - name: 한국어 폰트 설치 (Pretendard / Noto Sans KR)
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
           mkdir -p ~/.fonts
-          curl -fsSL -o /tmp/pretendard.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip || true
-          if [ -f /tmp/pretendard.zip ]; then unzip -o /tmp/pretendard.zip -d /tmp/pretendard >/dev/null && find /tmp/pretendard -name '*.otf' -o -name '*.ttf' | xargs -I{} cp {} ~/.fonts/ 2>/dev/null || true; fi
+          # Pretendard 는 npm 패키지로 받는다 — npm ci 가 잠금 파일의 확인값과 맞는지 대조한다.
+          find node_modules/pretendard/dist/public \( -name '*.otf' -o -name '*.ttf' \) -exec cp {} ~/.fonts/ \;
           fc-cache -f
+          fc-list : family | grep -q '^Pretendard' || echo "::warning::Pretendard 글꼴이 안 보인다 — 카드가 대체 글꼴로 그려진다"
       - name: 이번 푸시에서 변경된 카드뉴스 콘텐츠 추출
         id: changed
+        env:
+          # ${{ }} 는 run: 안에 직접 쓰지 않고 env 로만 받는다.
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
         run: |
           FILES=""
-          if [ "${{ github.event_name }}" = "push" ]; then
-            BEFORE="${{ github.event.before }}"
+          if [ "$EVENT_NAME" = "push" ]; then
             # 직전 커밋이 유효하면 그 사이 변경된 content/*.json 만, 아니면(신규 브랜치 등) 비워서 전체 렌더 폴백
-            if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
-              FILES=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- 'content/*.json' | grep -E '\.json$' || true)
+            if git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              FILES=$(git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" -- 'content/*.json' | grep -E '\.json$' || true)
             else
               FILES=$(git diff --name-only HEAD~1 HEAD -- 'content/*.json' 2>/dev/null | grep -E '\.json$' || true)
             fi
@@ -50,8 +59,9 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
       - name: 카드 렌더 (변경분만, 없으면 전체)
+        env:
+          FILES: ${{ steps.changed.outputs.files }}
         run: |
-          FILES="${{ steps.changed.outputs.files }}"
           if [ -z "$(echo "$FILES" | tr -d '[:space:]')" ]; then
             echo "→ 변경된 콘텐츠 없음(수동 실행/템플릿 변경 등): content 전체 렌더"
             node render.mjs
@@ -64,7 +74,7 @@ jobs:
             done
           fi
       - name: 결과 업로드 (다운로드용 아티팩트)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cards
           path: output/**

@@ -131,7 +131,7 @@ function makeApi(token) {
       const form = new URLSearchParams(params);
       let res, json;
       try {
-        // 🔴 토큰은 Authorization 헤더로만 — URL·로그에 노출하지 않는다(reply-comments.mjs 관례).
+        // 🔴 토큰은 Authorization 헤더로만 — URL·로그에 노출하지 않는다.
         const headers = { authorization: `Bearer ${clean}` };
         if (method === 'GET') {
           for (const [k, v] of form) url.searchParams.set(k, v);
