@@ -35,11 +35,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
 
@@ -140,7 +140,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore(threads): 게시 기록 [skip ci]"
-          # 댓글 자동응답(15분 주기) 등 다른 워크플로 push 와 겹치면 non-fast-forward 가 날 수 있다.
+          # 다른 워크플로 push 와 겹치면 non-fast-forward 가 날 수 있다.
           for i in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
             if [ "$i" = 3 ]; then break; fi

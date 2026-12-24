@@ -16,12 +16,11 @@ threads/metrics/ 스레드 일간 지표 스냅샷 (자동 생성 — 발행 루
 render.mjs HTML/CSS → 1080×1350 PNG 카드 렌더러 (Playwright)
 templates/ (선택) 별도 템플릿 파일
 output/    렌더 결과 PNG (깃 제외, 자동 생성)
-state/     스레드 자동화 상태 기록 — 댓글 자동응답 처리분 + 게시 멱등성(threads-posted.json) (자동 생성)
+state/     게시 기록 — 같은 글을 두 번 올리지 않게 하는 threads-posted.json · reels-posted.json (자동 생성)
 .github/workflows/render.yml                content 추가 시 자동 렌더 → 아티팩트 업로드
 .github/workflows/publish-instagram.yml     인스타 카드뉴스 자동 게시 (스레드 게시 없음)
 .github/workflows/publish-threads.yml       스레드 참여형 텍스트 게시 (threads/posts/ 추가 시)
 .github/workflows/threads-metrics.yml       스레드 일간 지표 수집 (매일 10:30 KST)
-.github/workflows/reply-threads-comments.yml 스레드 댓글 자동응답(15분마다)
 reels/          릴스 게시 예약 (JSON — issue·slot(게시일)·title·caption·thumbOffsetMs·facts)
 post-reel.mjs   릴스 게시(영상 공개 주소 → 처리 대기 → 게시, --dry-run 은 게시 안 함)
 .github/workflows/publish-reels.yml         릴스 자동 게시 (화·목 18:00 KST, state/reels-posted.json 멱등)
@@ -89,71 +88,43 @@ node render.mjs content/2026-W26-구독다이어트.json
 
 ## 스레드 댓글 자동응답
 
-`.github/workflows/reply-threads-comments.yml` 이 **15분마다** 우리 스레드 게시물에 달린 새 답글을
-확인해, Claude로 위 브랜드 보이스(반말)에 맞는 대댓글을 만들어 **사람 승인 없이 바로 게시**한다.
-실행 파일은 `scripts/reply-comments.mjs`.
+2026-08-30 부터 머니핏 백엔드가 맡는다. 여기 있던 옛 도구는 2026-12-25 에 지웠다 — 되살리지 않는다
+(둘이 같이 돌면 같은 답글에 두 번 답한다).
 
-- 🔴 **완전 자동 게시로 운영하기로 결정했다** — 답글 초안을 사람이 승인하는 단계는 없다. 대신
-  브랜드 리스크를 아래로 최소화한다:
-  - **중복 방지**: 처리한(응답했거나 스킵한) 답글 id 를 `state/threads-replies.json` 에 남겨
-    같은 답글에 두 번 응답하지 않는다. 60일 지난 기록은 자동 정리.
-  - **스킵 판단**: 스팸·욕설·혐오·명백한 광고·게시물과 무관한 내용은 Claude가 판단해 응답하지
-    않는다(브랜드 보이스 프롬프트는 `scripts/reply-comments.mjs`의 `SYSTEM_PROMPT` 참고).
-  - **답글에는 CTA·링크를 넣지 않는다** — 매 답글마다 다운로드 유도를 넣으면 봇처럼 보이고
-    광고 남발이 된다. 머니핏 언급은 자연스러운 맥락일 때만 아주 짧게, 선택적으로.
-  - **1회 실행 게시 상한**(`REPLY_MAX_PER_RUN`, 기본 20건) — 버그로 인한 폭주를 막는 안전장치.
-  - **응답 대상은 우리 게시물의 1단계(직접) 답글까지만.** 답글에 달린 답글(2단계 이상)은
-    이번 버전 범위 밖 — 필요해지면 별도로 확장한다.
-  - **수기로 먼저 답변한 답글은 건너뛴다.** 사장님이 앱에서 직접 답글을 달아둔 게 있으면
-    자동응답이 또 답글을 달지 않는다(`hasOwnReply` — 대상 답글 밑에 우리 계정 답글이 이미
-    있는지 확인 후 스킵).
+## 스레드 접속키 재발급
 
-**필요한 설정(직접 해야 함 — 자동화 불가):**
+매월 자동 갱신은 만료만 늦춘다. 권한(scope)을 바꾸거나 이미 만료됐으면 한 번 새로 받아야 한다.
+`CLIENT_ID`·`CLIENT_SECRET`·`REDIRECT_URI` 는 [developers.facebook.com/apps](https://developers.facebook.com/apps) 의 기존 앱 → Threads 설정에 있다.
 
-### 1. `ANTHROPIC_API_KEY` 시크릿 등록
-1. [console.anthropic.com](https://console.anthropic.com) → **API Keys** → **Create Key**로 키 발급.
-2. 이 저장소 **Settings → Secrets and variables → Actions → New repository secret**.
-   Name: `ANTHROPIC_API_KEY`, Value: 방금 발급한 키.
-
-### 2. `THREADS_ACCESS_TOKEN` 재발급 (스코프 추가)
-기존 토큰(자동 게시용)은 `threads_basic`·`threads_content_publish` 스코프로만 발급됐을 가능성이
-높다. 답글을 **읽으려면 `threads_read_replies`**, **답글을 달려면 `threads_manage_replies`** 가
-추가로 필요하다 — 둘 다 없으면 403 으로 막힌다. `refresh-ig-token.yml` 은 만료만 늦출 뿐 스코프를
-추가해주지 않으므로, 아래 재인가를 **한 번만** 수동으로 해줘야 한다.
-
-1. **인가 URL을 브라우저로 연다** (기존 Meta 앱의 `CLIENT_ID`·`REDIRECT_URI`를 그대로 쓰되, `scope`에
-   기존 스코프 + 새 스코프를 모두 콤마로 나열):
+1. 브라우저로 인가 주소를 열어 승인하고, 돌아온 주소의 `code` 를 복사한다.
    ```
    https://threads.net/oauth/authorize?client_id=<CLIENT_ID>&redirect_uri=<REDIRECT_URI>&scope=threads_basic,threads_content_publish,threads_read_replies,threads_manage_replies&response_type=code
    ```
-   로그인·권한 승인 후 `REDIRECT_URI?code=...` 로 리다이렉트된다 — 이 `code` 값을 복사.
-2. **`code` → 단기 토큰 교환** (1시간 유효):
+2. 값은 화면에 안 보이게 입력받아 넘긴다(명령 기록·프로세스 목록에 남지 않는다).
    ```bash
-   curl -X POST https://graph.threads.net/oauth/access_token \
-     -F client_id=<CLIENT_ID> \
-     -F client_secret=<CLIENT_SECRET> \
-     -F grant_type=authorization_code \
-     -F redirect_uri=<REDIRECT_URI> \
-     -F code=<위에서 받은 code>
+   read -rs SECRET   # CLIENT_SECRET 붙여 넣고 엔터
+   read -rs CODE     # code 붙여 넣고 엔터
+   SHORT=$(curl -sS https://graph.threads.net/oauth/access_token \
+     -d grant_type=authorization_code -d client_id=<CLIENT_ID> \
+     --data-urlencode redirect_uri=<REDIRECT_URI> \
+     --data-urlencode client_secret@<(printf %s "$SECRET") \
+     --data-urlencode code@<(printf %s "$CODE") | jq -r .access_token)
+   curl -sS -G https://graph.threads.net/access_token -d grant_type=th_exchange_token \
+     --data-urlencode client_secret@<(printf %s "$SECRET") \
+     --data-urlencode access_token@<(printf %s "$SHORT") \
+     | jq -j .access_token | gh secret set THREADS_ACCESS_TOKEN --repo moavant/moneyfit-marketing
+   unset SECRET CODE SHORT
    ```
-3. **단기 토큰 → 장기 토큰 교환** (60일 유효 — 이게 실제로 쓸 값):
-   ```bash
-   curl -i -X GET "https://graph.threads.net/access_token?grant_type=th_exchange_token&client_secret=<CLIENT_SECRET>&access_token=<단기 토큰>"
-   ```
-4. 응답의 `access_token` 값을 저장소 **Settings → Secrets and variables → Actions**에서
-   기존 `THREADS_ACCESS_TOKEN` 시크릿의 **Update**로 교체. 이후엔 `refresh-ig-token.yml`이 매월
-   자동으로 만료 전 갱신해준다(스코프는 그대로 유지됨).
 
-> `CLIENT_ID`·`CLIENT_SECRET`·`REDIRECT_URI`는 [developers.facebook.com/apps](https://developers.facebook.com/apps) 의
-> 기존 앱 → Threads 제품 설정에서 확인 가능(원래 토큰 발급 때 썼던 값 그대로 재사용).
+## 고칠 때 지킬 것
 
-**동작 방식**: `GET me/threads`(최근 `REPLY_LOOKBACK_DAYS`일, 기본 30일) 로 답글 달린 우리 게시물을
-찾고 → 게시물별 `GET {id}/replies` 로 답글 목록을 가져와 → 상태 파일에 없고 우리 계정 자신이 아니며
-숨김 처리되지 않은 답글만 → Claude(`claude-opus-5`, structured output)에 판단을 맡겨 → `reply`면
-`reply_to_id` 로 답글 컨테이너를 만들어 게시하고, `skip`이면 사유와 함께 상태 파일에만 기록한다.
+`npm test` 가 아래를 확인한다(네트워크·접속키 불필요).
 
-**수동 확인**: Actions 탭 → "스레드 댓글 자동응답" → Run workflow → `dry_run: true` 로 실행하면
-실제 게시·상태 저장 없이 판단 로그만 볼 수 있다.
+- 외부 도구(`uses:`)는 커밋 번호로 고정한다.
+- 워크플로의 `run:` 안에 `${{ }}` 를 직접 쓰지 않고 `env:` 로 받는다. 맨 위에 `permissions:` 를 적는다.
+- 패키지는 `npm ci` 로 잠금 파일대로만 설치한다. 글꼴(Pretendard)도 npm 패키지로 받는다.
+- 접속키는 주소·명령 인자·화면에 싣지 않는다. 매월 갱신은 우리 계정 것인지 확인한 뒤에만 저장하고,
+  실패하면 빨간불로 끝난다(금고의 기존 접속키는 그대로 남는다).
 
 ## 디자인
 브랜드 색 `#1A73E8`(머니핏 앱 primary). 규격 1080×1350(인스타 4:5 캐러셀). 폰트 Pretendard/Apple SD Gothic Neo. 색·폰트·레이아웃은 `render.mjs` 상단 `STYLE` 에서 수정.

@@ -17,6 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: 접속키 갱신 + 금고 업데이트
         env:
@@ -24,28 +25,41 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
           REPO: ${{ github.repository }}
+          EXPECTED_USERNAME: moneyfit.moavant
         run: |
           set -euo pipefail
           if [ -z "${GH_PAT:-}" ]; then echo "✗ GH_PAT 금고가 비어있음"; exit 1; fi
 
-          # 공통 갱신 함수: $1=라벨 $2=호스트 $3=grant_type $4=현재토큰 $5=시크릿이름
+          FAILED=0
+
+          # 공통 갱신 함수: $1=라벨 $2=호스트 $3=grant_type $4=계정 확인 주소 $5=현재토큰 $6=시크릿이름
+          # 접속키는 명령 인자가 아니라 표준 입력으로 curl 에 넘긴다.
+          # (갱신 주소는 접속키를 주소 값으로만 받는다 — Meta 사양. 계정 확인은 머리글로 보낸다)
           refresh() {
-            local label="$1" host="$2" grant="$3" cur="$4" name="$5" resp new days msg
+            local label="$1" host="$2" grant="$3" me="$4" cur="$5" name="$6" resp new days msg who
             if [ -z "$cur" ]; then echo "ℹ️ ${name} 미설정 — ${label} 갱신 건너뜀"; return 0; fi
-            resp=$(curl -sS "https://${host}/refresh_access_token?grant_type=${grant}&access_token=${cur}" || true)
-            new=$(echo "$resp" | jq -er '.access_token' 2>/dev/null || true)
-            if [ -n "$new" ] && [ "$new" != "null" ]; then
-              echo "::add-mask::$new"
-              days=$(echo "$resp" | jq -r '((.expires_in // 0)/86400 | floor)')
-              echo "${label}: 새 접속키 발급 (유효 약 ${days}일)"
-            else
-              msg=$(echo "$resp" | jq -r '.error.message // "응답 파싱 실패"' 2>/dev/null || echo "?")
-              echo "${label}: 갱신 생략 (${msg}). 기존 키 유지."
-              new="$cur"
+            resp=$(printf '%s' "$cur" | curl -sS -G "https://${host}/refresh_access_token" \
+              --data-urlencode "grant_type=${grant}" --data-urlencode "access_token@-" || true)
+            new=$(printf '%s' "$resp" | jq -er '.access_token' 2>/dev/null || true)
+            if [ -z "$new" ] || [ "$new" = "null" ]; then
+              msg=$(printf '%s' "$resp" | jq -r '.error.message // "응답 파싱 실패"' 2>/dev/null || echo "?")
+              echo "::error::${label}: 갱신 실패 (${msg}). 금고의 기존 접속키는 그대로다 — 만료 전에 확인해야 한다."
+              FAILED=1; return 0
+            fi
+            echo "::add-mask::$new"
+            days=$(printf '%s' "$resp" | jq -r '((.expires_in // 0)/86400 | floor)')
+
+            # 새 접속키가 실제로 우리 계정 것인지 확인한 뒤에만 덮어쓴다
+            who=$(printf 'Authorization: Bearer %s' "$new" | curl -sS -H @- "https://${host}/${me}?fields=username" \
+              | jq -r '.username // empty' || true)
+            if [ "$who" != "$EXPECTED_USERNAME" ]; then
+              echo "::error::${label}: 새 접속키의 계정이 예상과 다르다(@${who:-?}) — 저장하지 않는다"
+              FAILED=1; return 0
             fi
             printf '%s' "$new" | GH_TOKEN="$GH_PAT" gh secret set "$name" --repo "$REPO"
-            echo "✅ ${name} 금고 업데이트 완료"
+            echo "✅ ${label}: @${who} 접속키 갱신·저장 완료 (유효 약 ${days}일)"
           }
 
-          refresh "인스타" "graph.instagram.com" "ig_refresh_token" "${IG_ACCESS_TOKEN:-}" "IG_ACCESS_TOKEN"
-          refresh "스레드" "graph.threads.net" "th_refresh_token" "${THREADS_ACCESS_TOKEN:-}" "THREADS_ACCESS_TOKEN"
+          refresh "인스타" "graph.instagram.com" "ig_refresh_token" "v21.0/me" "${IG_ACCESS_TOKEN:-}" "IG_ACCESS_TOKEN"
+          refresh "스레드" "graph.threads.net" "th_refresh_token" "v1.0/me" "${THREADS_ACCESS_TOKEN:-}" "THREADS_ACCESS_TOKEN"
+          exit "$FAILED"

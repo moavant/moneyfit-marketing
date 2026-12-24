@@ -101,6 +101,8 @@ const html = (card, meta) =>
 async function renderFile(jsonPath, browser) {
   const data = JSON.parse(readFileSync(jsonPath, 'utf-8'));
   const issue = data.issue || basename(jsonPath, '.json');
+  // issue 는 폴더 이름과 명령 인자로 쓰인다 — 글자·숫자·하이픈·밑줄만.
+  if (!/^[0-9A-Za-z가-힣_-]+$/.test(issue)) throw new Error(`issue 에 쓸 수 없는 글자가 있다: ${JSON.stringify(issue)}`);
   const outDir = join('output', issue);
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
