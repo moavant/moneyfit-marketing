@@ -8,7 +8,7 @@
 // 결과: 마지막 줄에 `RESULT {"mediaId","permalink"}` 를 찍는다(워크플로가 읽음).
 import { readFileSync, statSync } from 'node:fs';
 
-const TOKEN = process.env.IG_ACCESS_TOKEN;
+const TOKEN = (process.env.IG_ACCESS_TOKEN || '').trim();
 const GRAPH = 'https://graph.instagram.com';
 const VER = 'v21.0';
 
@@ -33,18 +33,17 @@ function withBioCta(text = '') {
   return [...out].length <= 2200 ? out : text;
 }
 
-// access_token 은 query/body 에만 넣고 응답 본문만 출력한다(토큰 노출 방지).
+// 접속키는 주소에 싣지 않는다 — 읽기는 머리글로, 쓰기는 본문으로 보내고 응답 본문만 출력한다.
 async function api(method, path, params = {}) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     const url = new URL(`${GRAPH}/${VER}/${path}`);
-    const form = new URLSearchParams({ ...params, access_token: TOKEN });
     try {
       let res;
       if (method === 'GET') {
-        for (const [k, v] of form) url.searchParams.set(k, v);
-        res = await fetch(url);
+        for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+        res = await fetch(url, { headers: { authorization: `Bearer ${TOKEN}` } });
       } else {
-        res = await fetch(url, { method: 'POST', body: form });
+        res = await fetch(url, { method: 'POST', body: new URLSearchParams({ ...params, access_token: TOKEN }) });
       }
       const json = await res.json().catch(() => ({}));
       if (res.ok) return json;
