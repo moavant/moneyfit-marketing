@@ -6,7 +6,7 @@
   "description": "머니핏 가계부 카드뉴스 마케팅 — HTML/CSS 템플릿 → PNG 카드 자동 렌더",
   "scripts": {
     "render": "node render.mjs",
-    "test": "node scripts/__tests__/collect-insights.test.mjs && node scripts/__tests__/post-thread-text.test.mjs && node scripts/__tests__/workflows.test.mjs",
+    "test": "node scripts/__tests__/collect-insights.test.mjs && node scripts/__tests__/post-thread-text.test.mjs && node scripts/__tests__/workflows.test.mjs && node scripts/__tests__/render.test.mjs",
     "postinstall": "playwright install chromium"
   },
   "dependencies": {
