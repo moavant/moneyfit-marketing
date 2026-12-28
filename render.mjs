@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 머니핏 카드뉴스 렌더러 — content JSON → 1080x1350 PNG 카드
 // 사용: node render.mjs content/<issue>.json   (없으면 content/ 전체 렌더)
-import { readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync, realpathSync } from 'node:fs';
 import { join, basename } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
 const W = 1080, H = 1350;
@@ -43,7 +44,9 @@ h2{font-size:78px;line-height:1.2;font-weight:800;letter-spacing:-1.5px;margin-t
 .note{margin-top:44px;font-size:38px;line-height:1.55;color:#5B6B7B;font-weight:500}
 ul{margin-top:40px;list-style:none}
 li{display:flex;gap:24px;align-items:flex-start;font-size:42px;line-height:1.45;font-weight:500;margin-bottom:30px}
-li .x{flex:none;width:52px;height:52px;border-radius:50%;background:#FDE8E8;color:#DC2626;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:34px}
+/* 항목은 권하는 말일 때도, 조심하라는 말일 때도 있어 ✕·✓ 대신 뜻 없는 점을 쓴다 */
+li .pt{flex:none;width:20px;height:20px;border-radius:50%;background:#1A73E8;margin-top:20px}
+li .hl{color:#1A73E8;font-weight:800}
 .tip{background:#1A73E8;color:#fff;border-radius:36px;padding:48px 52px;font-size:44px;line-height:1.45;font-weight:700;margin-top:8px}
 .foot{font-size:28px;color:#9AA8B6;font-weight:600}
 .cta body,.logo{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:800}
@@ -73,7 +76,7 @@ function body(card, meta) {
         <div class="foot">${esc(meta.label)} · ${meta.n}/${meta.total}</div>`;
     }
     case 'list': {
-      const items = (card.items || []).map(t => `<li><span class="x">✕</span><span>${esc(t)}</span></li>`).join('');
+      const items = (card.items || []).map(t => `<li><span class="pt"></span><span>${rich(t)}</span></li>`).join('');
       return `<div><div class="num">${esc(card.num)}</div><h2>${rich(card.title)}</h2>
         <ul>${items}</ul>${card.tip ? `<div class="tip">${rich(card.tip)}</div>` : ''}</div>
         <div class="foot">${esc(meta.label)} · ${meta.n}/${meta.total}</div>`;
@@ -94,29 +97,49 @@ function body(card, meta) {
   }
 }
 
-const html = (card, meta) =>
+export const html = (card, meta) =>
   `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${STYLE}</style></head>` +
   `<body class="${card.type}">${body(card, meta)}</body></html>`;
 
-async function renderFile(jsonPath, browser) {
+// 브라우저가 이유 없이 화면을 못 찍는 일이 있다("Unable to capture screenshot", 2026-12-28) — 새 브라우저로 다시 그린다.
+export async function withRetry(run, { retries = 3, waitMs = 2000 } = {}) {
+  for (let n = 0; ; n++) {
+    try { return await run(); } catch (e) {
+      if (n >= retries) throw e;
+      console.warn(`⚠️ 그리기 실패, 다시 시도 ${n + 1}/${retries}: ${String(e?.message ?? e).split('\n')[0]}`);
+      await new Promise((done) => setTimeout(done, waitMs));
+    }
+  }
+}
+
+async function drawCards(pages, outDir) {
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+    for (const [i, content] of pages.entries()) {
+      await page.setContent(content, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const file = join(outDir, `card-${String(i + 1).padStart(2, '0')}.png`);
+      await page.screenshot({ path: file });
+      console.log('✓', file);
+    }
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
+async function renderFile(jsonPath) {
   const data = JSON.parse(readFileSync(jsonPath, 'utf-8'));
   const issue = data.issue || basename(jsonPath, '.json');
   // issue 는 폴더 이름과 명령 인자로 쓰인다 — 글자·숫자·하이픈·밑줄만.
   if (!/^[0-9A-Za-z가-힣_-]+$/.test(issue)) throw new Error(`issue 에 쓸 수 없는 글자가 있다: ${JSON.stringify(issue)}`);
   const outDir = join('output', issue);
-  rmSync(outDir, { recursive: true, force: true });
-  mkdirSync(outDir, { recursive: true });
-  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const total = data.cards.length;
-  for (let i = 0; i < total; i++) {
-    const meta = { label: data.label || '머니핏 머니 클래스', n: i + 1, total };
-    await page.setContent(html(data.cards[i], meta), { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
-    const file = join(outDir, `card-${String(i + 1).padStart(2, '0')}.png`);
-    await page.screenshot({ path: file });
-    console.log('✓', file);
-  }
-  await page.close();
+  // 내용 오류는 여기서 바로 멈춘다(다시 그려도 같다) — 다시 시도는 브라우저 일에만.
+  const pages = data.cards.map((card, i) => html(card, { label: data.label || '머니핏 머니 클래스', n: i + 1, total }));
+  await withRetry(() => drawCards(pages, outDir));
   // 발행용 본문 캡션 텍스트도 같이 출력 (인스타/스레드 붙여넣기용)
   if (data.caption) {
     const f = join(outDir, 'caption.txt');
@@ -129,13 +152,14 @@ async function renderFile(jsonPath, browser) {
   return { issue, total };
 }
 
-const arg = process.argv[2];
-const files = arg
-  ? [arg]
-  : readdirSync('content').filter(f => f.endsWith('.json')).map(f => join('content', f));
-if (!files.length) { console.error('No content JSON found.'); process.exit(1); }
+async function main() {
+  const arg = process.argv[2];
+  const files = arg
+    ? [arg]
+    : readdirSync('content').filter(f => f.endsWith('.json')).map(f => join('content', f));
+  if (!files.length) { console.error('No content JSON found.'); process.exit(1); }
+  for (const f of files) await renderFile(f);
+  console.log('Done.');
+}
 
-const browser = await chromium.launch();
-for (const f of files) await renderFile(f, browser);
-await browser.close();
-console.log('Done.');
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) await main();
